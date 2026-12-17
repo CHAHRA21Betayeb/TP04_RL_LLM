@@ -1,6 +1,6 @@
 # TP04 – Reinforcement Learning for LLMs (GRPO on MBPP)
 
-**Course:** ING5 GenAI 2026/2027 – University Kasdi Merbah, Ouargla  
+**Course:** ING5 GenAI 2026/2027 – University Kasdi Merbah, Ouargla
 **Authors:** Chahra & Dikra
 
 ## 1. Task
@@ -20,20 +20,19 @@ number in a list"), the model writes the Python function. We train
 | Syntactically valid code | 1.000 | 0.996 |
 | Number of test problems | 500 | 500 |
 
-
 Reward curve: `results/reward_curve.png` · Before/after: `results/before_after.png`
 
-### Experiment log (validation set)
-| run                    | changed_param   |   learning_rate |   beta |   num_generations |   max_steps |   train_reward_last10 |   val_mean_reward |   val_full_pass_rate |   minutes |
-|:-----------------------|:----------------|----------------:|-------:|------------------:|------------:|----------------------:|------------------:|---------------------:|----------:|
-| baseline_untrained     | -               |             nan | nan    |               nan |           0 |               nan     |             0.415 |                0.367 |       0   |
-| ref_lr2e-5_beta0.04_G8 | reference       |               0 |   0.04 |                 8 |          30 |                 0.324 |             0.448 |                0.4   |      17.4 |
-| lr_5e-6                | learning_rate   |               0 |   0.04 |                 8 |          30 |                 0.305 |             0.441 |                0.389 |      18.3 |
-| lr_5e-5                | learning_rate   |               0 |   0.04 |                 8 |          30 |                 0.356 |             0.444 |                0.4   |      17   |
-| G_4                    | num_generations |               0 |   0.04 |                 4 |          30 |                 0.296 |             0.411 |                0.356 |      16.3 |
-| beta_0.1               | beta            |               0 |   0.1  |                 8 |          30 |                 0.283 |             0.448 |                0.4   |      17.4 |
+### Experiment log (validation set, 30 steps per run)
+| run | changed_param | learning_rate | beta | num_generations | max_steps | train_reward_last10 | val_mean_reward | val_full_pass_rate | minutes |
+|------------------------------|
+| baseline_untrained | - | - | - | - | 0 | - | 0.415 | 0.367 | 0.000 |
+| ref_lr2e-5_beta0.04_G8 | reference | 0.000 | 0.040 | 8.000 | 30 | 0.324 | 0.448 | 0.400 | 17.400 |
+| lr_5e-6 | learning_rate | 0.000 | 0.040 | 8.000 | 30 | 0.305 | 0.441 | 0.389 | 18.300 |
+| lr_5e-5 | learning_rate | 0.000 | 0.040 | 8.000 | 30 | 0.356 | 0.444 | 0.400 | 17.000 |
+| G_4 | num_generations | 0.000 | 0.040 | 4.000 | 30 | 0.296 | 0.411 | 0.356 | 16.300 |
+| beta_0.1 | beta | 0.000 | 0.100 | 8.000 | 30 | 0.283 | 0.448 | 0.400 | 17.400 |
 
-Best setup: **lr=2e-05, beta=0.04, num_generations=8, 120 steps**
+Best setup: **lr=2e-5, beta=0.04, num_generations=8, 120 steps**
 
 ## 3. Five examples (including failures)
 ### Example 1 (FAIL, 0/3 tests)
@@ -137,25 +136,27 @@ def check_Consecutive(l):
 **Tests:** `assert check_Consecutive([1,2,3,4,5]) == True` ...
 
 
-
 ## 4. Links
 * 🤗 Model on the Hugging Face Hub: https://huggingface.co/chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo
-* 🎬 Live app / demo video: demo_video.mp4
+
 
 ## 5. How to run
 ```bash
-git clone https://github.com/YOUR_USER/TP04_RL_LLM && cd TP04_RL_LLM
+git clone https://github.com/CHAHRA21Betayeb/TP04_RL_LLM.git && cd TP04_RL_LLM
 pip install -r requirements.txt
-export MODEL_ID=chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo        # your trained model on the Hub
+export MODEL_ID=chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo        # Windows PowerShell: $env:MODEL_ID = "chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo"
 streamlit run app/app.py
 ```
-Reproduce training: open `notebooks/TP04_GRPO_MBPP.ipynb` in Google Colab (free T4 GPU) and
-run all cells (`requirements-train.txt`).
+Reproduce training: open `notebooks/TP04_GRPO_MBPP.ipynb` in Google Colab (T4 GPU) and run the cells
+(`requirements-train.txt`).
 
 ## 6. Honest notes / limitations
-- The sweep runs used only 30 GRPO steps and 90 validation problems, so differences between runs can be within noise.
-- The final run used 120 steps with a 0.5B model on a free GPU; change in mean test reward: +0.024.
-- Greedy decoding; the reward only checks the given unit tests (it does not measure code quality or generalisation beyond them).
-- Failures are shown in the examples above; typical causes: wrong logic or misunderstanding of an ambiguous description.
+- The sweep runs used only 30 GRPO steps and 90 validation problems, so differences between runs are within noise (a score on 90 problems has a standard error of about 0.045).
+- The final run used 120 steps (LoRA, 0.5B model, free Colab T4). Longer training did not improve the validation score over the 30-step run.
+- Change in mean reward on the full 500-problem test set: +0.024.
+- Training ran on a Colab T4 (float16). The final test evaluation ran on CPU (float32) because the free GPU quota was exhausted, for both the base and the trained model, with greedy decoding.
+- The merged model was pushed to the Hub from a local machine with `tools/merge_and_push.py`.
+- The reward only checks the given unit tests; it does not measure code quality or generalisation beyond them.
+- Failures are shown in the examples above (typical causes: wrong logic, missing imports such as `re`/`math`, or a misunderstood description).
 
 No paid API or online generation service is used anywhere: all answers come from the model trained by us.
