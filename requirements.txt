@@ -1,0 +1,6 @@
+# Web app + reuse of reward function (inference only)
+torch>=2.3
+transformers>=4.45
+streamlit==1.25.0
+accelerate>=0.34
+bitsandbytes>=0.43; platform_system == "Linux"   # optional 4-bit loading
