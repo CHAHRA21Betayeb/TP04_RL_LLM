@@ -140,15 +140,22 @@ def check_Consecutive(l):
 * 🤗 Model on the Hugging Face Hub: https://huggingface.co/chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo
 
 
+## 4. Demo Video
+
+Watch our project demonstration:
+
+[TP04 – GRPO on MBPP – Demo Video](https://drive.google.com/file/d/1epLRgn8_A_lJO4BCj8A6WRk9vF0o9kYi/view?usp=drivesdk)
+
 ## 5. How to run
+
 ```bash
 git clone https://github.com/CHAHRA21Betayeb/TP04_RL_LLM.git && cd TP04_RL_LLM
 pip install -r requirements.txt
 export MODEL_ID=chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo        # Windows PowerShell: $env:MODEL_ID = "chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo"
 streamlit run app/app.py
 ```
-Reproduce training: open `notebooks/TP04_GRPO_MBPP.ipynb` in Google Colab (T4 GPU) and run the cells
-(`requirements-train.txt`).
+
+Reproduce training: open `notebooks/TP04_GRPO_MBPP.ipynb` in Google Colab (T4 GPU) and run the cells (`requirements-train.txt`).
 
 ## 6. Honest notes / limitations
 - The sweep runs used only 30 GRPO steps and 90 validation problems, so differences between runs are within noise (a score on 90 problems has a standard error of about 0.045).
