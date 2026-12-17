@@ -11,8 +11,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.prompts import build_messages
 from src.reward import extract_python_code, evaluate_code_against_tests
 
-DEFAULT_MODEL = os.environ.get("MODEL_ID", "YOUR_HF_USERNAME/qwen2.5-coder-0.5b-mbpp-grpo")
-
+DEFAULT_MODEL = os.environ.get(
+    "MODEL_ID",
+    "chahrazad-fntic/qwen2.5-coder-0.5b-mbpp-grpo"
+)
 st.set_page_config(page_title="MBPP GRPO Code Generator", page_icon="🧪")
 st.title("🧪 Python code generator (trained with GRPO)")
 st.caption("TP04 – Reinforcement Learning for LLMs · model: Qwen2.5-Coder-0.5B + LoRA/GRPO")
